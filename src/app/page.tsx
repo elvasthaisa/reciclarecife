@@ -1,17 +1,21 @@
 'use client';
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState("");
+  const router = useRouter();
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Pesquisando:", searchQuery);
+    if (searchQuery.trim()) {
+      router.push(`/resultado?q=${encodeURIComponent(searchQuery.trim())}`);
+    }
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#F2F2F2] via-white to-[#E8F5E9]">
+    <div className="min-h-screen bg-gradient-to-br from-[#F2F2F2] via-white to-[#E8F5E9]">
       {/* Header */}
       <header className="px-6 py-6 md:px-8">
         <div className="flex items-center gap-3">
@@ -81,7 +85,9 @@ export default function Home() {
 
           {/* Quick Link to Collection Points */}
           <a
-            href="#"
+            href="https://recifelimpa.recife.pe.gov.br/encontre-o-ponto-mais-perto-de-voce/"
+            target="_blank"
+            rel="noopener noreferrer"
             className="group inline-flex items-center gap-2 rounded-2xl border-2 border-[#56CCF2] bg-white px-6 py-3 font-medium text-[#56CCF2] shadow-sm transition-all duration-300 hover:bg-[#56CCF2] hover:text-white hover:shadow-md"
           >
             <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

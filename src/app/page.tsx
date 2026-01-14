@@ -82,36 +82,32 @@ export default function Home() {
               <div className="absolute inset-0 -z-0 bg-linear-to-r from-[#27AE60] to-[#5CB85C] opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
             </button>
           </form>
-
-          {/* Quick Link to Collection Points */}
-          <a
-            href="https://recifelimpa.recife.pe.gov.br/encontre-o-ponto-mais-perto-de-voce/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 rounded-2xl border-2 border-[#56CCF2] bg-white px-6 py-3 font-medium text-[#56CCF2] shadow-sm transition-all duration-300 hover:bg-[#56CCF2] hover:text-white hover:shadow-md"
-          >
-            <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-            <span>Pontos de coleta próximos</span>
-          </a>
         </div>
 
         {/* Feature Cards */}
         <div className="mx-auto mt-16 grid max-w-5xl gap-6 md:grid-cols-3">
-          <div className="group rounded-3xl bg-white p-6 shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
-            <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-linear-to-br from-[#2ECC71] to-[#6FCF97]">
+          <a
+            href="https://recifelimpa.recife.pe.gov.br/wp-content/uploads/2024/02/EcoRecifeBoasPraticas_CartilhaDigital.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group block rounded-3xl bg-white p-6 shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+          >
+            <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#2ECC71] to-[#6FCF97]">
               <svg className="h-7 w-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </div>
             <h3 className="mb-2 text-xl font-semibold text-[#1a1a1a]">Descarte Correto</h3>
             <p className="text-[#4F4F4F]">Aprenda a separar e descartar cada tipo de resíduo adequadamente.</p>
-          </div>
+          </a>
 
-          <div className="group rounded-3xl bg-white p-6 shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
-            <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-linear-to-br from-[#56CCF2] to-[#3498DB]">
+          <a
+            href="https://recifelimpa.recife.pe.gov.br/encontre-o-ponto-mais-perto-de-voce/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group block rounded-3xl bg-white p-6 shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+          >
+            <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#56CCF2] to-[#3498DB]">
               <svg className="h-7 w-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -119,17 +115,20 @@ export default function Home() {
             </div>
             <h3 className="mb-2 text-xl font-semibold text-[#1a1a1a]">Localização Fácil</h3>
             <p className="text-[#4F4F4F]">Encontre pontos de coleta próximos a você em poucos cliques.</p>
-          </div>
+          </a>
 
-          <div className="group rounded-3xl bg-white p-6 shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
-            <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-linear-to-br from-[#F39C12] to-[#E67E22]">
+          <button
+            onClick={() => router.push('/recursos')}
+            className="group w-full rounded-3xl bg-white p-6 text-left shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+          >
+            <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#F39C12] to-[#E67E22]">
               <svg className="h-7 w-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
               </svg>
             </div>
-            <h3 className="mb-2 text-xl font-semibold text-[#1a1a1a]">Dicas Úteis</h3>
-            <p className="text-[#4F4F4F]">Acesse informações sobre reciclagem e práticas sustentáveis.</p>
-          </div>
+            <h3 className="mb-2 text-xl font-semibold text-[#1a1a1a]">Recursos e Locais</h3>
+            <p className="text-[#4F4F4F]">Guias, mapas e locais de descarte em Recife.</p>
+          </button>
         </div>
       </main>
     </div>

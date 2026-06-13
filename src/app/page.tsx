@@ -10,7 +10,7 @@ export default function Home() {
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
-      router.push(`/resultado?q=${encodeURIComponent(searchQuery.trim())}`);
+      router.push(`/result?q=${encodeURIComponent(searchQuery.trim())}`);
     }
   };
 
@@ -118,7 +118,7 @@ export default function Home() {
           </a>
 
           <button
-            onClick={() => router.push('/recursos')}
+            onClick={() => router.push('/resources')}
             className="group w-full rounded-3xl bg-white p-6 text-left shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
           >
             <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#F39C12] to-[#E67E22]">

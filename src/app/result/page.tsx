@@ -2,14 +2,14 @@
 
 import { useSearchParams, useRouter } from "next/navigation";
 import { Suspense } from "react";
-import { buscarMaterial, getCorMaterial } from "@/data/materiais";
+import { findMaterial, getMaterialColor } from "@/data/materials";
 
-function ResultadoContent() {
+function ResultContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const query = searchParams.get('q') || '';
 
-  const material = buscarMaterial(query);
+  const material = findMaterial(query);
   const googleSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(`${query} reciclagem como descartar`)}`;
   // const googleImagesUrl = `https://www.google.com/search?q=${encodeURIComponent(`${query} reciclagem`)}&tbm=isch`;
 
@@ -29,7 +29,7 @@ function ResultadoContent() {
     );
   }
 
-  const cores = material ? getCorMaterial(material.cor) : null;
+  const colors = material ? getMaterialColor(material.color) : null;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#F2F2F2] via-white to-[#E8F5E9]">
@@ -75,10 +75,10 @@ function ResultadoContent() {
           {material ? (
             <>
               {/* Material Info Card */}
-              <div className={`mb-8 rounded-3xl ${cores?.bg} p-8 shadow-lg`}>
+              <div className={`mb-8 rounded-3xl ${colors?.bg} p-8 shadow-lg`}>
                 <div className="mb-4 flex items-start gap-4">
-                  <div className={`flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-2xl ${cores?.icon} shadow-lg`}>
-                    {material.reciclavel ? (
+                  <div className={`flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-2xl ${colors?.icon} shadow-lg`}>
+                    {material.recyclable ? (
                       <svg className="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                       </svg>
@@ -89,27 +89,27 @@ function ResultadoContent() {
                     )}
                   </div>
                   <div className="flex-1">
-                    <h3 className={`mb-2 text-2xl font-bold ${cores?.text}`}>{material.nome}</h3>
+                    <h3 className={`mb-2 text-2xl font-bold ${colors?.text}`}>{material.name}</h3>
                     <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm">
-                      <span className={`h-2 w-2 rounded-full ${material.reciclavel ? 'bg-green-500' : 'bg-red-500'}`}></span>
+                      <span className={`h-2 w-2 rounded-full ${material.recyclable ? 'bg-green-500' : 'bg-red-500'}`}></span>
                       <span className="text-sm font-semibold text-[#4F4F4F]">
-                        {material.reciclavel ? 'Reciclável' : 'Não reciclável (compostável)'}
+                        {material.recyclable ? 'Reciclável' : 'Não reciclável (compostável)'}
                       </span>
                     </div>
-                    <p className="text-[#4F4F4F]">{material.descricao}</p>
+                    <p className="text-[#4F4F4F]">{material.description}</p>
                   </div>
                 </div>
 
                 {/* Instruções */}
                 <div className="mt-6">
-                  <h4 className={`mb-3 font-semibold ${cores?.text}`}>Como descartar:</h4>
+                  <h4 className={`mb-3 font-semibold ${colors?.text}`}>Como descartar:</h4>
                   <ul className="space-y-2">
-                    {material.instrucoes.map((instrucao, index) => (
+                    {material.instructions.map((instruction, index) => (
                       <li key={index} className="flex items-start gap-3">
-                        <svg className={`mt-1 h-5 w-5 flex-shrink-0 ${cores?.text}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg className={`mt-1 h-5 w-5 flex-shrink-0 ${colors?.text}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
-                        <span className="text-[#4F4F4F]">{instrucao}</span>
+                        <span className="text-[#4F4F4F]">{instruction}</span>
                       </li>
                     ))}
                   </ul>
@@ -117,23 +117,23 @@ function ResultadoContent() {
 
                 {/* Exemplos */}
                 <div className="mt-6">
-                  <h4 className={`mb-3 font-semibold ${cores?.text}`}>Exemplos:</h4>
+                  <h4 className={`mb-3 font-semibold ${colors?.text}`}>Exemplos:</h4>
                   <div className="flex flex-wrap gap-2">
-                    {material.exemplos.map((exemplo, index) => (
+                    {material.examples.map((example, index) => (
                       <span
                         key={index}
                         className="rounded-full bg-white px-4 py-2 text-sm text-[#4F4F4F] shadow-sm"
                       >
-                        {exemplo}
+                        {example}
                       </span>
                     ))}
                   </div>
                 </div>
 
                 {/* Listas detalhadas de Recicláveis e Não Recicláveis */}
-                {(material.reciclaveis || material.naoReciclaveis) && (
+                {(material.recyclables || material.nonRecyclables) && (
                   <div className="mt-8 grid gap-6 md:grid-cols-2">
-                    {material.reciclaveis && (
+                    {material.recyclables && (
                       <div className="rounded-2xl border-2 border-green-200 bg-white p-6">
                         <div className="mb-4 flex items-center gap-2">
                           <svg className="h-6 w-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -142,7 +142,7 @@ function ResultadoContent() {
                           <h4 className="text-lg font-bold text-green-700">Recicláveis</h4>
                         </div>
                         <ul className="space-y-2">
-                          {material.reciclaveis.map((item, index) => (
+                          {material.recyclables.map((item, index) => (
                             <li key={index} className="flex items-start gap-2 text-sm text-[#4F4F4F]">
                               <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-green-500"></span>
                               <span>{item}</span>
@@ -152,7 +152,7 @@ function ResultadoContent() {
                       </div>
                     )}
 
-                    {material.naoReciclaveis && (
+                    {material.nonRecyclables && (
                       <div className="rounded-2xl border-2 border-red-200 bg-white p-6">
                         <div className="mb-4 flex items-center gap-2">
                           <svg className="h-6 w-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -161,7 +161,7 @@ function ResultadoContent() {
                           <h4 className="text-lg font-bold text-red-700">Não Recicláveis</h4>
                         </div>
                         <ul className="space-y-2">
-                          {material.naoReciclaveis.map((item, index) => (
+                          {material.nonRecyclables.map((item, index) => (
                             <li key={index} className="flex items-start gap-2 text-sm text-[#4F4F4F]">
                               <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-red-500"></span>
                               <span>{item}</span>
@@ -264,7 +264,7 @@ function ResultadoContent() {
   );
 }
 
-export default function ResultadoPage() {
+export default function ResultPage() {
   return (
     <Suspense fallback={
       <div className="flex min-h-screen items-center justify-center">
@@ -274,7 +274,7 @@ export default function ResultadoPage() {
         </div>
       </div>
     }>
-      <ResultadoContent />
+      <ResultContent />
     </Suspense>
   );
 }

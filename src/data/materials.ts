@@ -7,6 +7,7 @@ export interface Material {
   examples: string[];
   recyclables?: string[];
   nonRecyclables?: string[];
+  synonyms?: string[];
 }
 
 export const materials: Record<string, Material> = {
@@ -49,7 +50,8 @@ export const materials: Record<string, Material> = {
       "Papéis celofane",
       "Papéis parafinados",
       "Papéis plastificados"
-    ]
+    ],
+    synonyms: ["papelao", "caixa", "jornal", "revista", "caderno", "folha", "envelope"]
   },
   vidro: {
     name: "Vidro",
@@ -81,7 +83,8 @@ export const materials: Record<string, Material> = {
       "Vidros temperados planos",
       "Óculos",
       "Tubos de TV e monitores",
-    ]
+    ],
+    synonyms: ["caco", "garrafa de vidro", "espelho", "pote de vidro", "frasco"]
   },
   plastico: {
     name: "Plástico",
@@ -118,7 +121,8 @@ export const materials: Record<string, Material> = {
       "Espuma",
       "Teclados de computador",
       "Acrílicos"
-    ]
+    ],
+    synonyms: ["pet", "garrafa pet", "copo descartavel", "sacola", "saco plastico", "sacola de plastico", "embalagem"]
   },
   metal: {
     name: "Metal",
@@ -155,7 +159,8 @@ export const materials: Record<string, Material> = {
       "Latas de inseticidas",
       "Aerossóis",
       "Pilhas e baterias",
-    ]
+    ],
+    synonyms: ["lata", "latinha", "aluminio", "aco", "tampa de metal", "arame"]
   },
   organico: {
     name: "Orgânico",
@@ -168,7 +173,8 @@ export const materials: Record<string, Material> = {
       "Não misture com materiais recicláveis",
       "Use para adubo ou descarte no lixo orgânico"
     ],
-    examples: ["Restos de frutas e vegetais", "Cascas de ovo", "Borra de café", "Folhas secas"]
+    examples: ["Restos de frutas e vegetais", "Cascas de ovo", "Borra de café", "Folhas secas"],
+    synonyms: ["resto de comida", "casca", "compostagem", "adubo", "lixo organico"]
   },
   eletronico: {
     name: "Eletrônico",
@@ -181,7 +187,8 @@ export const materials: Record<string, Material> = {
       "Apague dados pessoais antes de descartar",
       "Considere doação se ainda funcionar"
     ],
-    examples: ["Celulares", "Computadores", "Pilhas", "Baterias", "Eletrodomésticos pequenos"]
+    examples: ["Celulares", "Computadores", "Pilhas", "Baterias", "Eletrodomésticos pequenos"],
+    synonyms: ["eletronico", "lixo eletronico", "celular", "computador", "notebook", "carregador", "cabo", "eletrodomestico", "fone de ouvido", "headphone"]
   },
   bateria: {
     name: "Pilhas e Baterias",
@@ -194,7 +201,8 @@ export const materials: Record<string, Material> = {
       "Farmácias e supermercados geralmente aceitam",
       "Isole os terminais com fita adesiva"
     ],
-    examples: ["Pilhas alcalinas", "Baterias de celular", "Baterias de laptop", "Baterias de carro"]
+    examples: ["Pilhas alcalinas", "Baterias de celular", "Baterias de laptop", "Baterias de carro"],
+    synonyms: ["pilha", "bateria", "pilha alcalina", "bateria de celular"]
   },
   oleo: {
     name: "Óleo de Cozinha",
@@ -207,25 +215,85 @@ export const materials: Record<string, Material> = {
       "Leve para pontos de coleta específicos",
       "1 litro de óleo contamina 1 milhão de litros de água"
     ],
-    examples: ["Óleo de fritura", "Óleo vegetal usado"]
+    examples: ["Óleo de fritura", "Óleo vegetal usado"],
+    synonyms: ["oleo", "oleo de fritura", "oleo usado", "gordura", "oleo vegetal"]
   }
 };
 
-export function findMaterial(term: string): Material | null {
-  const normalizedTerm = term.toLowerCase().trim();
+// Normaliza texto para busca: remove acentos, caixa e espaços extras.
+export function normalize(text: string): string {
+  return text
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
+}
 
-  // Busca exata
-  if (materials[normalizedTerm]) {
-    return materials[normalizedTerm];
+// Distância de edição (Levenshtein) entre duas palavras.
+function levenshtein(a: string, b: string): number {
+  const rows = a.length + 1;
+  const cols = b.length + 1;
+  const dist = Array.from({ length: rows }, () => new Array<number>(cols).fill(0));
+
+  for (let i = 0; i < rows; i++) dist[i][0] = i;
+  for (let j = 0; j < cols; j++) dist[0][j] = j;
+
+  for (let i = 1; i < rows; i++) {
+    for (let j = 1; j < cols; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dist[i][j] = Math.min(
+        dist[i - 1][j] + 1,      // remoção
+        dist[i][j - 1] + 1,      // inserção
+        dist[i - 1][j - 1] + cost // substituição
+      );
+    }
   }
 
-  // Busca parcial
-  for (const [key, material] of Object.entries(materials)) {
-    if (
-      key.includes(normalizedTerm) ||
-      material.name.toLowerCase().includes(normalizedTerm) ||
-      material.examples.some(ex => ex.toLowerCase().includes(normalizedTerm))
-    ) {
+  return dist[rows - 1][cols - 1];
+}
+
+export function findMaterial(term: string): Material | null {
+  const query = normalize(term);
+  if (!query) return null;
+
+  const entries = Object.entries(materials);
+
+  // Campos de identidade (descrevem o próprio material) vs. listas
+  // (recicláveis/não-recicláveis costumam citar outras categorias).
+  const identityFields = (key: string, material: Material) =>
+    [key, material.name, ...(material.synonyms ?? []), ...material.examples].map(normalize);
+  const listFields = (material: Material) =>
+    [...(material.recyclables ?? []), ...(material.nonRecyclables ?? [])].map(normalize);
+
+  // 1) Match exato pela chave (normalizada)
+  for (const [key, material] of entries) {
+    if (normalize(key) === query) return material;
+  }
+
+  // 2) Match exato nos campos de identidade (ex.: sinônimo "pilha")
+  for (const [key, material] of entries) {
+    if (identityFields(key, material).some(item => item === query)) return material;
+  }
+
+  // 3) Match parcial nos campos de identidade
+  for (const [key, material] of entries) {
+    if (identityFields(key, material).some(item => item.includes(query) || query.includes(item))) {
+      return material;
+    }
+  }
+
+  // 4) Match parcial nas listas de recicláveis/não-recicláveis
+  for (const [, material] of entries) {
+    if (listFields(material).some(item => item.includes(query) || query.includes(item))) {
+      return material;
+    }
+  }
+
+  // 5) Tolerância a erro de digitação (Levenshtein por palavra)
+  for (const [key, material] of entries) {
+    const tokens = identityFields(key, material).flatMap(value => value.split(" "));
+    if (tokens.some(token => token.length >= 5 && levenshtein(token, query) <= 2)) {
       return material;
     }
   }

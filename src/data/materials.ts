@@ -217,8 +217,139 @@ export const materials: Record<string, Material> = {
     ],
     examples: ["Óleo de fritura", "Óleo vegetal usado"],
     synonyms: ["oleo", "oleo de fritura", "oleo usado", "gordura", "oleo vegetal"]
+  },
+  isopor: {
+    name: "Isopor (EPS)",
+    recyclable: false,
+    color: "cyan",
+    description: "O isopor é tecnicamente reciclável, mas raramente aceito na coleta seletiva comum. Procure pontos específicos.",
+    instructions: [
+      "Mantenha limpo e seco",
+      "Verifique se há ponto de coleta específico que aceite EPS",
+      "Não recicla na coleta seletiva convencional",
+      "Reduza o uso optando por alternativas reutilizáveis"
+    ],
+    examples: ["Bandejas de isopor", "Caixas térmicas", "Embalagens de eletrônicos", "Copos de isopor"],
+    synonyms: ["isopor", "eps", "poliestireno", "bandeja de isopor", "caixa termica"]
+  },
+  lampada: {
+    name: "Lâmpadas",
+    recyclable: true,
+    color: "teal",
+    description: "Lâmpadas fluorescentes contêm mercúrio e exigem descarte especial. Nunca jogue no lixo comum.",
+    instructions: [
+      "Não descarte no lixo comum",
+      "Leve a pontos de coleta específicos (lojas e ecopontos)",
+      "Transporte com cuidado para não quebrar",
+      "Lâmpadas fluorescentes contêm mercúrio (tóxico)"
+    ],
+    examples: ["Lâmpadas fluorescentes", "Lâmpadas LED", "Lâmpadas incandescentes"],
+    synonyms: ["lampada", "lampada fluorescente", "lampada led", "fluorescente"]
+  },
+  medicamento: {
+    name: "Medicamentos",
+    recyclable: false,
+    color: "pink",
+    description: "Medicamentos vencidos exigem logística reversa. Devolva em farmácias que fazem a coleta.",
+    instructions: [
+      "Nunca descarte no lixo comum, na pia ou no vaso",
+      "Leve a farmácias que possuem coleta de medicamentos",
+      "Mantenha na embalagem original quando possível",
+      "Separe a embalagem de papel/plástico para a reciclagem"
+    ],
+    examples: ["Remédios vencidos", "Comprimidos", "Xaropes", "Pomadas"],
+    synonyms: ["medicamento", "remedio", "remedio vencido", "comprimido", "xarope"]
+  },
+  longavida: {
+    name: "Embalagem Longa Vida (Tetra Pak)",
+    recyclable: true,
+    color: "blue",
+    description: "As embalagens longa vida são recicláveis, mas exigem separação por serem feitas de papel, plástico e alumínio.",
+    instructions: [
+      "Esvazie e enxágue a embalagem",
+      "Deixe secar antes de descartar",
+      "Amasse para economizar espaço",
+      "Descarte na coleta seletiva"
+    ],
+    examples: ["Caixas de leite", "Caixas de suco", "Embalagens de creme de leite"],
+    synonyms: ["longa vida", "tetra pak", "tetrapak", "caixa de leite", "caixa de suco"]
+  },
+  volumoso: {
+    name: "Móveis e Volumosos",
+    recyclable: false,
+    color: "stone",
+    description: "Móveis e objetos grandes devem ser levados às EcoEstações, que recebem resíduos volumosos.",
+    instructions: [
+      "Leve às EcoEstações da EMLURB",
+      "Não descarte em terrenos baldios ou vias públicas",
+      "Considere doação se o item ainda for útil",
+      "Desmonte quando possível para facilitar o transporte"
+    ],
+    examples: ["Sofás", "Colchões", "Armários", "Mesas", "Cadeiras"],
+    synonyms: ["movel", "moveis", "volumoso", "sofa", "colchao", "armario"]
+  },
+  entulho: {
+    name: "Entulho e Resíduos de Construção",
+    recyclable: false,
+    color: "stone",
+    description: "Restos de obra devem ser destinados a ecopontos ou EcoEstações que recebem entulho.",
+    instructions: [
+      "Leve a ecopontos ou EcoEstações que aceitam entulho",
+      "Não descarte em vias públicas ou terrenos baldios",
+      "Separe materiais reaproveitáveis quando possível",
+      "Para grandes volumes, contrate caçamba licenciada"
+    ],
+    examples: ["Restos de tijolo", "Cimento", "Azulejos", "Telhas", "Restos de reforma"],
+    synonyms: ["entulho", "resto de obra", "construcao", "tijolo", "cimento", "calica"]
+  },
+  capsula: {
+    name: "Cápsulas de Café",
+    recyclable: true,
+    color: "brown",
+    description: "Cápsulas de café podem ser recicladas em programas específicos das próprias marcas.",
+    instructions: [
+      "Separe o pó de café (orgânico) do invólucro",
+      "Verifique programas de logística reversa da marca",
+      "Considere cápsulas reutilizáveis",
+      "Não descarte na coleta seletiva comum sem separar"
+    ],
+    examples: ["Cápsulas de alumínio", "Cápsulas plásticas de café"],
+    synonyms: ["capsula", "capsula de cafe", "nespresso", "dolce gusto"]
+  },
+  fralda: {
+    name: "Fraldas e Absorventes",
+    recyclable: false,
+    color: "gray",
+    description: "Fraldas e absorventes são rejeitos: não são recicláveis e devem ir no lixo comum.",
+    instructions: [
+      "Embale em saco plástico fechado antes de descartar",
+      "Descarte no lixo comum (rejeito)",
+      "Não misture com a coleta seletiva",
+      "Nunca jogue no vaso sanitário"
+    ],
+    examples: ["Fraldas descartáveis", "Absorventes", "Protetores de incontinência"],
+    synonyms: ["fralda", "absorvente", "fralda descartavel", "fralda geriatrica"]
+  },
+  mascara: {
+    name: "Máscaras Descartáveis",
+    recyclable: false,
+    color: "gray",
+    description: "Máscaras descartáveis são rejeitos e devem ir no lixo comum, por questões sanitárias.",
+    instructions: [
+      "Embale em saco plástico fechado",
+      "Descarte no lixo comum (rejeito)",
+      "Nunca descarte na coleta seletiva",
+      "Considere máscaras reutilizáveis para reduzir resíduos"
+    ],
+    examples: ["Máscaras cirúrgicas", "Máscaras descartáveis", "Máscaras PFF2"],
+    synonyms: ["mascara", "mascara descartavel", "mascara cirurgica", "pff2"]
   }
 };
+
+// Lista os materiais como atalhos (chave da busca + nome exibido).
+export function listMaterials(): { key: string; name: string }[] {
+  return Object.entries(materials).map(([key, material]) => ({ key, name: material.name }));
+}
 
 // Normaliza texto para busca: remove acentos, caixa e espaços extras.
 export function normalize(text: string): string {
@@ -342,6 +473,31 @@ export function getMaterialColor(color: string): { bg: string; text: string; ico
       bg: "bg-amber-50",
       text: "text-amber-600",
       icon: "bg-gradient-to-br from-amber-500 to-yellow-600"
+    },
+    cyan: {
+      bg: "bg-cyan-50",
+      text: "text-cyan-600",
+      icon: "bg-gradient-to-br from-cyan-500 to-cyan-600"
+    },
+    teal: {
+      bg: "bg-teal-50",
+      text: "text-teal-600",
+      icon: "bg-gradient-to-br from-teal-500 to-teal-600"
+    },
+    pink: {
+      bg: "bg-pink-50",
+      text: "text-pink-600",
+      icon: "bg-gradient-to-br from-pink-500 to-pink-600"
+    },
+    stone: {
+      bg: "bg-stone-100",
+      text: "text-stone-600",
+      icon: "bg-gradient-to-br from-stone-500 to-stone-600"
+    },
+    gray: {
+      bg: "bg-gray-100",
+      text: "text-gray-600",
+      icon: "bg-gradient-to-br from-gray-500 to-gray-600"
     }
   };
 

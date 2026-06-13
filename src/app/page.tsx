@@ -2,16 +2,23 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { listMaterials } from "@/data/materials";
 
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState("");
   const router = useRouter();
+
+  const materials = listMaterials().slice(0, 8);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
       router.push(`/result?q=${encodeURIComponent(searchQuery.trim())}`);
     }
+  };
+
+  const goToMaterial = (key: string) => {
+    router.push(`/result?q=${encodeURIComponent(key)}`);
   };
 
   return (
@@ -82,6 +89,22 @@ export default function Home() {
               <div className="absolute inset-0 -z-0 bg-linear-to-r from-[#27AE60] to-[#5CB85C] opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
             </button>
           </form>
+
+          {/* Material Shortcuts */}
+          <div className="mb-2">
+            <p className="mb-3 text-sm font-medium text-[#4F4F4F]">Ou escolha um material:</p>
+            <div className="flex flex-wrap justify-center gap-2">
+              {materials.map((material) => (
+                <button
+                  key={material.key}
+                  onClick={() => goToMaterial(material.key)}
+                  className="rounded-full bg-white px-4 py-2 text-sm font-medium text-[#4F4F4F] shadow-sm transition-all duration-300 hover:scale-105 hover:text-[#2ECC71] hover:shadow-md"
+                >
+                  {material.name}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* Feature Cards */}

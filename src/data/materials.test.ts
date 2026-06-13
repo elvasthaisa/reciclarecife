@@ -1,4 +1,4 @@
-import { normalize, findMaterial, getMaterialColor, materials } from "./materials";
+import { normalize, findMaterial, getMaterialColor, listMaterials, materials } from "./materials";
 
 describe("normalize", () => {
   it("converte para minúsculas", () => {
@@ -29,7 +29,19 @@ describe("findMaterial", () => {
   it("é insensível a acentos e caixa", () => {
     expect(findMaterial("óleo")?.name).toBe("Óleo de Cozinha");
     expect(findMaterial("PLÁSTICO")?.name).toBe("Plástico");
-    expect(findMaterial("LÂMPADA")?.name).toBe("Vidro");
+    expect(findMaterial("LÂMPADA")?.name).toBe("Lâmpadas");
+  });
+
+  it("encontra os materiais dedicados adicionados", () => {
+    expect(findMaterial("isopor")?.name).toBe("Isopor (EPS)");
+    expect(findMaterial("lampada")?.name).toBe("Lâmpadas");
+    expect(findMaterial("remedio")?.name).toBe("Medicamentos");
+    expect(findMaterial("tetra pak")?.name).toBe("Embalagem Longa Vida (Tetra Pak)");
+    expect(findMaterial("fralda")?.name).toBe("Fraldas e Absorventes");
+    expect(findMaterial("mascara")?.name).toBe("Máscaras Descartáveis");
+    expect(findMaterial("sofa")?.name).toBe("Móveis e Volumosos");
+    expect(findMaterial("entulho")?.name).toBe("Entulho e Resíduos de Construção");
+    expect(findMaterial("capsula de cafe")?.name).toBe("Cápsulas de Café");
   });
 
   it("encontra por sinônimo", () => {
@@ -43,8 +55,8 @@ describe("findMaterial", () => {
   });
 
   it("encontra dentro das listas de recicláveis/não-recicláveis", () => {
-    expect(findMaterial("espelho")?.name).toBe("Vidro");
-    expect(findMaterial("isopor")?.name).toBe("Plástico");
+    expect(findMaterial("cobre")?.name).toBe("Metal");
+    expect(findMaterial("tomada")?.name).toBe("Plástico");
   });
 
   it("prioriza o sinônimo exato sobre referências cruzadas nas listas", () => {
@@ -65,6 +77,25 @@ describe("findMaterial", () => {
   it("retorna null para termo vazio ou só espaços", () => {
     expect(findMaterial("")).toBeNull();
     expect(findMaterial("   ")).toBeNull();
+  });
+});
+
+describe("listMaterials", () => {
+  it("retorna um atalho para cada material", () => {
+    expect(listMaterials()).toHaveLength(Object.keys(materials).length);
+  });
+
+  it("expõe key e name de cada material", () => {
+    for (const { key, name } of listMaterials()) {
+      expect(materials[key]).toBeDefined();
+      expect(materials[key].name).toBe(name);
+    }
+  });
+
+  it("cada key gerado é encontrável pela busca", () => {
+    for (const { key, name } of listMaterials()) {
+      expect(findMaterial(key)?.name).toBe(name);
+    }
   });
 });
 

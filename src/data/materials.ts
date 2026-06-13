@@ -1,28 +1,28 @@
 export interface Material {
-  nome: string;
-  reciclavel: boolean;
-  cor: string;
-  descricao: string;
-  instrucoes: string[];
-  exemplos: string[];
-  reciclaveis?: string[];
-  naoReciclaveis?: string[];
+  name: string;
+  recyclable: boolean;
+  color: string;
+  description: string;
+  instructions: string[];
+  examples: string[];
+  recyclables?: string[];
+  nonRecyclables?: string[];
 }
 
-export const materiais: Record<string, Material> = {
+export const materials: Record<string, Material> = {
   papel: {
-    nome: "Papel e Papelão",
-    reciclavel: true,
-    cor: "blue",
-    descricao: "Papel e papelão são altamente recicláveis e devem ser descartados limpos e secos.",
-    instrucoes: [
+    name: "Papel e Papelão",
+    recyclable: true,
+    color: "blue",
+    description: "Papel e papelão são altamente recicláveis e devem ser descartados limpos e secos.",
+    instructions: [
       "Remova clips, grampos e fitas adesivas",
       "Mantenha o papel limpo e seco",
       "Não amasse o papel, mantenha-o liso",
       "Separe papéis engordurados (não são recicláveis)"
     ],
-    exemplos: ["Jornais", "Revistas", "Caixas de papelão", "Cadernos", "Papel de escritório"],
-    reciclaveis: [
+    examples: ["Jornais", "Revistas", "Caixas de papelão", "Cadernos", "Papel de escritório"],
+    recyclables: [
       "Jornais",
       "Revistas",
       "Caixas",
@@ -36,7 +36,7 @@ export const materiais: Record<string, Material> = {
       "Fotocópias",
       "Folhetos e impressos em geral"
     ],
-    naoReciclaveis: [
+    nonRecyclables: [
       "Adesivos",
       "Etiquetas",
       "Fita crepe",
@@ -52,18 +52,18 @@ export const materiais: Record<string, Material> = {
     ]
   },
   vidro: {
-    nome: "Vidro",
-    reciclavel: true,
-    cor: "green",
-    descricao: "O vidro é 100% reciclável e pode ser reciclado infinitas vezes sem perder qualidade.",
-    instrucoes: [
+    name: "Vidro",
+    recyclable: true,
+    color: "green",
+    description: "O vidro é 100% reciclável e pode ser reciclado infinitas vezes sem perder qualidade.",
+    instructions: [
       "Lave as embalagens antes de descartar",
       "Remova tampas e rótulos quando possível",
       "Não misture vidros diferentes (como espelhos ou vidros temperados)",
       "Cuidado com vidros quebrados - embale adequadamente"
     ],
-    exemplos: ["Garrafas", "Potes", "Frascos", "Embalagens de alimentos"],
-    reciclaveis: [
+    examples: ["Garrafas", "Potes", "Frascos", "Embalagens de alimentos"],
+    recyclables: [
       "Tampas",
       "Potes",
       "Frascos",
@@ -71,7 +71,7 @@ export const materiais: Record<string, Material> = {
       "Copos",
       "Embalagens"
     ],
-    naoReciclaveis: [
+    nonRecyclables: [
       "Espelhos",
       "Cristal",
       "Ampolas de medicamentos",
@@ -84,18 +84,18 @@ export const materiais: Record<string, Material> = {
     ]
   },
   plastico: {
-    nome: "Plástico",
-    reciclavel: true,
-    cor: "red",
-    descricao: "Muitos tipos de plástico são recicláveis. Verifique o símbolo de reciclagem na embalagem.",
-    instrucoes: [
+    name: "Plástico",
+    recyclable: true,
+    color: "red",
+    description: "Muitos tipos de plástico são recicláveis. Verifique o símbolo de reciclagem na embalagem.",
+    instructions: [
       "Lave e seque as embalagens",
       "Remova rótulos quando possível",
       "Verifique o número de identificação do plástico (1-7)",
       "Amasse garrafas PET para economizar espaço"
     ],
-    exemplos: ["Garrafas PET", "Embalagens de produtos de limpeza", "Potes", "Sacolas plásticas", "Tampas"],
-    reciclaveis: [
+    examples: ["Garrafas PET", "Embalagens de produtos de limpeza", "Potes", "Sacolas plásticas", "Tampas"],
+    recyclables: [
       "Tampas",
       "Potes de alimentos",
       "Frascos",
@@ -110,7 +110,7 @@ export const materiais: Record<string, Material> = {
       "Engradados de bebidas",
       "Baldes"
     ],
-    naoReciclaveis: [
+    nonRecyclables: [
       "Cabos de panela",
       "Tomadas",
       "Isopor",
@@ -121,18 +121,18 @@ export const materiais: Record<string, Material> = {
     ]
   },
   metal: {
-    nome: "Metal",
-    reciclavel: true,
-    cor: "yellow",
-    descricao: "Metais como alumínio e aço são altamente recicláveis e economizam energia na produção.",
-    instrucoes: [
+    name: "Metal",
+    recyclable: true,
+    color: "yellow",
+    description: "Metais como alumínio e aço são altamente recicláveis e economizam energia na produção.",
+    instructions: [
       "Lave as latas antes de descartar",
       "Amasse latas de alumínio para economizar espaço",
       "Separe tampas metálicas",
       "Metais podem ser misturados na coleta seletiva"
     ],
-    exemplos: ["Latas de alumínio", "Latas de aço", "Tampas metálicas", "Embalagens metálicas", "Arames"],
-    reciclaveis: [
+    examples: ["Latas de alumínio", "Latas de aço", "Tampas metálicas", "Embalagens metálicas", "Arames"],
+    recyclables: [
       "Latas de alumínio",
       "Latas de aço",
       "Tampas de metal",
@@ -145,7 +145,7 @@ export const materiais: Record<string, Material> = {
       "Panelas sem cabo",
       "Ferramentas"
     ],
-    naoReciclaveis: [
+    nonRecyclables: [
       "Clipes",
       "Grampos",
       "Esponjas de aço",
@@ -158,73 +158,73 @@ export const materiais: Record<string, Material> = {
     ]
   },
   organico: {
-    nome: "Orgânico",
-    reciclavel: false,
-    cor: "brown",
-    descricao: "Resíduos orgânicos podem ser compostados para produzir adubo natural.",
-    instrucoes: [
+    name: "Orgânico",
+    recyclable: false,
+    color: "brown",
+    description: "Resíduos orgânicos podem ser compostados para produzir adubo natural.",
+    instructions: [
       "Separe restos de alimentos",
       "Considere fazer compostagem doméstica",
       "Não misture com materiais recicláveis",
       "Use para adubo ou descarte no lixo orgânico"
     ],
-    exemplos: ["Restos de frutas e vegetais", "Cascas de ovo", "Borra de café", "Folhas secas"]
+    examples: ["Restos de frutas e vegetais", "Cascas de ovo", "Borra de café", "Folhas secas"]
   },
   eletronico: {
-    nome: "Eletrônico",
-    reciclavel: true,
-    cor: "purple",
-    descricao: "Lixo eletrônico requer descarte especial devido a componentes tóxicos.",
-    instrucoes: [
+    name: "Eletrônico",
+    recyclable: true,
+    color: "purple",
+    description: "Lixo eletrônico requer descarte especial devido a componentes tóxicos.",
+    instructions: [
       "Não descarte no lixo comum",
       "Procure pontos de coleta especializados",
       "Apague dados pessoais antes de descartar",
       "Considere doação se ainda funcionar"
     ],
-    exemplos: ["Celulares", "Computadores", "Pilhas", "Baterias", "Eletrodomésticos pequenos"]
+    examples: ["Celulares", "Computadores", "Pilhas", "Baterias", "Eletrodomésticos pequenos"]
   },
   bateria: {
-    nome: "Pilhas e Baterias",
-    reciclavel: true,
-    cor: "orange",
-    descricao: "Pilhas e baterias contêm metais pesados e devem ter descarte especial.",
-    instrucoes: [
+    name: "Pilhas e Baterias",
+    recyclable: true,
+    color: "orange",
+    description: "Pilhas e baterias contêm metais pesados e devem ter descarte especial.",
+    instructions: [
       "NUNCA descarte no lixo comum",
       "Leve para pontos de coleta especializados",
       "Farmácias e supermercados geralmente aceitam",
       "Isole os terminais com fita adesiva"
     ],
-    exemplos: ["Pilhas alcalinas", "Baterias de celular", "Baterias de laptop", "Baterias de carro"]
+    examples: ["Pilhas alcalinas", "Baterias de celular", "Baterias de laptop", "Baterias de carro"]
   },
   oleo: {
-    nome: "Óleo de Cozinha",
-    reciclavel: true,
-    cor: "amber",
-    descricao: "Óleo de cozinha usado pode ser reciclado para produzir biodiesel e sabão.",
-    instrucoes: [
+    name: "Óleo de Cozinha",
+    recyclable: true,
+    color: "amber",
+    description: "Óleo de cozinha usado pode ser reciclado para produzir biodiesel e sabão.",
+    instructions: [
       "NUNCA descarte na pia ou ralo",
       "Armazene em garrafa PET",
       "Leve para pontos de coleta específicos",
       "1 litro de óleo contamina 1 milhão de litros de água"
     ],
-    exemplos: ["Óleo de fritura", "Óleo vegetal usado"]
+    examples: ["Óleo de fritura", "Óleo vegetal usado"]
   }
 };
 
-export function buscarMaterial(termo: string): Material | null {
-  const termoLower = termo.toLowerCase().trim();
+export function findMaterial(term: string): Material | null {
+  const normalizedTerm = term.toLowerCase().trim();
 
   // Busca exata
-  if (materiais[termoLower]) {
-    return materiais[termoLower];
+  if (materials[normalizedTerm]) {
+    return materials[normalizedTerm];
   }
 
   // Busca parcial
-  for (const [key, material] of Object.entries(materiais)) {
+  for (const [key, material] of Object.entries(materials)) {
     if (
-      key.includes(termoLower) ||
-      material.nome.toLowerCase().includes(termoLower) ||
-      material.exemplos.some(ex => ex.toLowerCase().includes(termoLower))
+      key.includes(normalizedTerm) ||
+      material.name.toLowerCase().includes(normalizedTerm) ||
+      material.examples.some(ex => ex.toLowerCase().includes(normalizedTerm))
     ) {
       return material;
     }
@@ -233,8 +233,8 @@ export function buscarMaterial(termo: string): Material | null {
   return null;
 }
 
-export function getCorMaterial(cor: string): { bg: string; text: string; icon: string } {
-  const cores: Record<string, { bg: string; text: string; icon: string }> = {
+export function getMaterialColor(color: string): { bg: string; text: string; icon: string } {
+  const colors: Record<string, { bg: string; text: string; icon: string }> = {
     blue: {
       bg: "bg-blue-50",
       text: "text-blue-600",
@@ -277,5 +277,5 @@ export function getCorMaterial(cor: string): { bg: string; text: string; icon: s
     }
   };
 
-  return cores[cor] || cores.green;
+  return colors[color] || colors.green;
 }

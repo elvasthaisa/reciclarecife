@@ -151,7 +151,7 @@ export default function Home() {
 
             <button
               type="submit"
-              className="group relative mt-4 inline-flex items-center gap-2 overflow-hidden rounded-full bg-linear-to-r from-[#2ECC71] to-[#6FCF97] px-8 py-4 font-semibold text-white shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl"
+              className="group relative mt-4 inline-flex items-center gap-2 overflow-hidden rounded-full bg-linear-to-r from-[#2ECC71] to-[#6FCF97] px-8 py-4 font-semibold text-white shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl cursor-pointer"
             >
               <span className="relative z-10">Pesquisar</span>
               <svg className="relative z-10 h-5 w-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -179,7 +179,7 @@ export default function Home() {
         </div>
 
         {/* Feature Cards */}
-        <div className="mx-auto mt-16 grid max-w-5xl gap-6 md:grid-cols-3">
+        <div className="mx-auto mt-16 grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-4">
           <a
             href="https://recifelimpa.recife.pe.gov.br/wp-content/uploads/2024/02/EcoRecifeBoasPraticas_CartilhaDigital.pdf"
             target="_blank"
@@ -197,7 +197,7 @@ export default function Home() {
 
           <button
             onClick={() => router.push('/map')}
-            className="group w-full rounded-3xl bg-white p-6 text-left shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+            className="group w-full rounded-3xl bg-white p-6 text-left shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl cursor-pointer"
           >
             <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#56CCF2] to-[#3498DB]">
               <svg className="h-7 w-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -211,7 +211,7 @@ export default function Home() {
 
           <button
             onClick={() => router.push('/resources')}
-            className="group w-full rounded-3xl bg-white p-6 text-left shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+            className="group w-full rounded-3xl bg-white p-6 text-left shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl cursor-pointer"
           >
             <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#F39C12] to-[#E67E22]">
               <svg className="h-7 w-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -220,6 +220,19 @@ export default function Home() {
             </div>
             <h3 className="mb-2 text-xl font-semibold text-[#1a1a1a]">Recursos e Locais</h3>
             <p className="text-[#4F4F4F]">Guias, mapas e locais de descarte em Recife.</p>
+          </button>
+
+          <button
+            onClick={() => router.push('/quiz')}
+            className="group w-full rounded-3xl bg-white p-6 text-left shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl cursor-pointer"
+          >
+            <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#9B59B6] to-[#8E44AD]">
+              <svg className="h-7 w-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+              </svg>
+            </div>
+            <h3 className="mb-2 text-xl font-semibold text-[#1a1a1a]">Quiz da Reciclagem</h3>
+            <p className="text-[#4F4F4F]">Teste seus conhecimentos com 10 perguntas e ganhe pontos.</p>
           </button>
         </div>
       </main>

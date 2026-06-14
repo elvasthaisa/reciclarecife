@@ -8,9 +8,21 @@ const poppins = Poppins({
   weight: ["300", "400", "500", "600", "700"],
 });
 
+const siteName = "ReciclaRecife - Descarte Inteligente";
+const siteDescription =
+  "Descubra como e onde descartar seus resíduos corretamente em Recife. Contribua para um futuro mais sustentável.";
+
 export const metadata: Metadata = {
-  title: "ReciclaRecife - Descarte Inteligente",
-  description: "Descubra como e onde descartar seus resíduos corretamente em Recife. Contribua para um futuro mais sustentável.",
+  metadataBase: new URL("https://reciclarecife.vercel.app"),
+  title: siteName,
+  description: siteDescription,
+  openGraph: {
+    title: siteName,
+    description: siteDescription,
+    siteName: "ReciclaRecife",
+    locale: "pt_BR",
+    type: "website",
+  },
 };
 
 export default function RootLayout({

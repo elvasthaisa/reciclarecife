@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useMemo } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useState, useMemo } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import dynamic from "next/dynamic";
 import { collectionPoints, listNeighborhoods } from "@/data/points";
 import { filterPoints } from "./filterPoints";
@@ -18,11 +18,16 @@ const RecycleMap = dynamic(() => import("./RecycleMap"), {
 });
 
 const neighborhoods = listNeighborhoods();
+const CATEGORY_KEYS = POINT_CATEGORIES.map((cat) => cat.key);
 
-export default function MapPage() {
+function MapPageContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const materialParam = searchParams.get('material');
+  const initialCategories = materialParam && CATEGORY_KEYS.includes(materialParam) ? [materialParam] : [];
+
   const [neighborhood, setNeighborhood] = useState<string | null>(null);
-  const [categories, setCategories] = useState<string[]>([]);
+  const [categories, setCategories] = useState<string[]>(initialCategories);
 
   const points = useMemo(
     () => filterPoints(collectionPoints, { neighborhood, categories }),
@@ -105,5 +110,13 @@ export default function MapPage() {
         </div>
       </main>
     </div>
+  );
+}
+
+export default function MapPage() {
+  return (
+    <Suspense fallback={<div className="h-screen"><MapLoading /></div>}>
+      <MapPageContent />
+    </Suspense>
   );
 }

@@ -3,6 +3,7 @@
 import { useSearchParams, useRouter } from "next/navigation";
 import { Suspense } from "react";
 import { findMaterial, getMaterialColor } from "@/data/materials";
+import { getPinCategory } from "@/app/map/pointCategories";
 import BrandLogo from "@/components/BrandLogo";
 
 function ResultContent() {
@@ -13,8 +14,8 @@ function ResultContent() {
   const returnToHomepage = () => router.push('/');
 
   const material = findMaterial(query);
-  const googleSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(`${query} reciclagem como descartar`)}`;
-  // const googleImagesUrl = `https://www.google.com/search?q=${encodeURIComponent(`${query} reciclagem`)}&tbm=isch`;
+  const mapCategory = material ? getPinCategory(material.name).key : null;
+  const goToMap = () => router.push(mapCategory ? `/map?material=${mapCategory}` : '/map');
 
   if (!query) {
     return (
@@ -176,62 +177,20 @@ function ResultContent() {
                   <h3 className="mb-2 text-2xl font-bold text-yellow-700">Material não encontrado</h3>
                   <p className="text-[#4F4F4F]">
                     Não temos informações específicas sobre &quot;{query}&quot; em nossa base de dados.
-                    Use os links do Google abaixo para obter mais informações sobre como descartar este item.
+                    Confira o mapa de pontos de coleta abaixo para encontrar um local próximo.
                   </p>
                 </div>
               </div>
             </div>
           )}
 
-          {/* Google Links */}
+          {/* Mapa interno */}
           <div className="space-y-4">
-            <h3 className="text-xl font-bold text-[#1a1a1a]">Mais informações sobre reciclagem de &quot;{query}&quot;:</h3>
+            <h3 className="text-xl font-bold text-[#1a1a1a]">Onde descartar &quot;{query}&quot;:</h3>
 
-            <a
-              href={googleSearchUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-4 rounded-2xl bg-white p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-            >
-              <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-blue-600">
-                <svg className="h-7 w-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-              </div>
-              <div className="flex-1">
-                <h4 className="mb-1 font-semibold text-[#1a1a1a]">Pesquisar no Google</h4>
-                <p className="text-sm text-[#4F4F4F]">Como reciclar e descartar {query} corretamente</p>
-              </div>
-              <svg className="h-6 w-6 text-[#4F4F4F] transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
-            </a>
-
-            {/* <a
-              href={googleImagesUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-4 rounded-2xl bg-white p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-            >
-              <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-purple-500 to-purple-600">
-                <svg className="h-7 w-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <div className="flex-1">
-                <h4 className="mb-1 font-semibold text-[#1a1a1a]">Ver Imagens no Google</h4>
-                <p className="text-sm text-[#4F4F4F]">Exemplos visuais de reciclagem de {query}</p>
-              </div>
-              <svg className="h-6 w-6 text-[#4F4F4F] transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
-            </a> */}
-
-            <a
-              href={`https://www.google.com/search?q=${encodeURIComponent(`pontos de coleta ${query} Recife`)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-4 rounded-2xl bg-white p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+            <button
+              onClick={goToMap}
+              className="group flex w-full items-center gap-4 rounded-2xl bg-white p-6 text-left shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer"
             >
               <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-green-500 to-green-600">
                 <svg className="h-7 w-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -246,7 +205,7 @@ function ResultContent() {
               <svg className="h-6 w-6 text-[#4F4F4F] transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>
-            </a>
+            </button>
           </div>
         </div>
       </main>

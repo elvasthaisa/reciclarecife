@@ -1,3 +1,4 @@
+import { describe, it, expect } from "@jest/globals";
 import { getSuggestions } from "./suggestions";
 
 describe("getSuggestions", () => {

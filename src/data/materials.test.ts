@@ -1,3 +1,4 @@
+import { describe, it, expect } from "@jest/globals";
 import { normalize, findMaterial, getMaterialColor, listMaterials, materials } from "./materials";
 
 describe("normalize", () => {

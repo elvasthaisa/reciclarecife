@@ -1,3 +1,4 @@
+import { describe, it, expect } from "@jest/globals";
 import { resolveAutocompleteKey } from "./autocomplete";
 
 describe("resolveAutocompleteKey", () => {

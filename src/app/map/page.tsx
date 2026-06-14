@@ -1,8 +1,13 @@
 'use client';
 
+import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
-import { collectionPoints } from "@/data/points";
+import { collectionPoints, listNeighborhoods } from "@/data/points";
+import { filterPoints } from "./filterPoints";
+import { POINT_CATEGORIES } from "./pointCategories";
+import MultiSelectChips from "./MultiSelectChips";
+import Dropdown from "./Dropdown";
 import MapLoading from "./MapLoading";
 
 // Leaflet depende do DOM; carrega o mapa apenas no client side (sem SSR).
@@ -11,8 +16,24 @@ const RecycleMap = dynamic(() => import("./RecycleMap"), {
   loading: MapLoading,
 });
 
+const neighborhoods = listNeighborhoods();
+
 export default function MapPage() {
   const router = useRouter();
+  const [neighborhood, setNeighborhood] = useState<string | null>(null);
+  const [categories, setCategories] = useState<string[]>([]);
+
+  const points = useMemo(
+    () => filterPoints(collectionPoints, { neighborhood, categories }),
+    [neighborhood, categories]
+  );
+
+  const hasFilters = neighborhood !== null || categories.length > 0;
+
+  const clearFilters = () => {
+    setNeighborhood(null);
+    setCategories([]);
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#F2F2F2] via-white to-[#E8F5E9]">
@@ -51,12 +72,38 @@ export default function MapPage() {
               Mapa de Pontos de Coleta
             </h2>
             <p className="text-[#4F4F4F]">
-              {collectionPoints.length} pontos de coleta, ecopontos e cooperativas em Recife.
+              Mostrando <strong className="text-[#2ECC71]">{points.length}</strong> de {collectionPoints.length} pontos em Recife.
             </p>
           </div>
 
+          <div className="mb-5 space-y-4 rounded-2xl bg-white p-5 shadow-sm">
+            <MultiSelectChips
+              label="Tipo de material"
+              value={categories}
+              onChange={setCategories}
+              options={POINT_CATEGORIES.map((cat) => ({ value: cat.key, label: cat.label, color: cat.color }))}
+            />
+            <div className="flex items-end gap-3">
+              <Dropdown
+                id="neighborhood"
+                label="Bairro"
+                allLabel="Todos os bairros"
+                value={neighborhood ?? ""}
+                options={neighborhoods.map((name) => ({ value: name, label: name }))}
+                onChange={(value) => setNeighborhood(value || null)}
+              />
+              <button
+                onClick={clearFilters}
+                disabled={!hasFilters}
+                className="rounded-xl border border-[#E0E0E0] px-4 py-2.5 text-sm font-medium text-[#4F4F4F] transition-all hover:bg-[#F2F2F2] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+              >
+                Limpar filtros
+              </button>
+            </div>
+          </div>
+
           <div className="h-[70vh] overflow-hidden rounded-3xl shadow-xl">
-            <RecycleMap points={collectionPoints} />
+            <RecycleMap points={points} />
           </div>
 
           <p className="mt-4 text-center text-xs text-[#4F4F4F]">

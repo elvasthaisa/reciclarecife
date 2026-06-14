@@ -1,6 +1,7 @@
 'use client';
 
-import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
+import { useEffect } from "react";
+import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { CollectionPoint } from "@/data/points";
@@ -30,6 +31,17 @@ function getPinIcon(color: string): L.DivIcon {
   return icon;
 }
 
+// Reenquadra o mapa para abranger os pontos ao escolher um bairro
+function FitToPoints({ points }: { points: CollectionPoint[] }) {
+  const map = useMap();
+  useEffect(() => {
+    if (points.length === 0) return;
+    const bounds = L.latLngBounds(points.map((p) => [p.lat, p.lng] as [number, number]));
+    map.fitBounds(bounds, { padding: [40, 40], maxZoom: 16 });
+  }, [points, map]);
+  return null;
+}
+
 interface RecycleMapProps {
   points: CollectionPoint[];
 }
@@ -47,6 +59,7 @@ export default function RecycleMap({ points }: RecycleMapProps) {
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
+      <FitToPoints points={points} />
       {points.map((point, index) => (
         <Marker key={index} position={[point.lat, point.lng]} icon={getPinIcon(getPinCategory(point.type).color)}>
           <Popup>

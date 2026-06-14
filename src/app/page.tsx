@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { listMaterials } from "@/data/materials";
+import { collectionPoints } from "@/data/points";
 import { getSuggestions, type Suggestion } from "@/utils/suggestions";
 import { resolveAutocompleteKey } from "@/utils/autocomplete";
 
@@ -194,11 +195,9 @@ export default function Home() {
             <p className="text-[#4F4F4F]">Aprenda a separar e descartar cada tipo de resíduo adequadamente.</p>
           </a>
 
-          <a
-            href="https://recifelimpa.recife.pe.gov.br/encontre-o-ponto-mais-perto-de-voce/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group block rounded-3xl bg-white p-6 shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+          <button
+            onClick={() => router.push('/map')}
+            className="group w-full rounded-3xl bg-white p-6 text-left shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
           >
             <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#56CCF2] to-[#3498DB]">
               <svg className="h-7 w-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -206,9 +205,9 @@ export default function Home() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
             </div>
-            <h3 className="mb-2 text-xl font-semibold text-[#1a1a1a]">Localização Fácil</h3>
-            <p className="text-[#4F4F4F]">Encontre pontos de coleta próximos a você em poucos cliques.</p>
-          </a>
+            <h3 className="mb-2 text-xl font-semibold text-[#1a1a1a]">Mapa de Pontos</h3>
+            <p className="text-[#4F4F4F]">Veja {collectionPoints.length}+ pontos de coleta no mapa interativo de Recife.</p>
+          </button>
 
           <button
             onClick={() => router.push('/resources')}

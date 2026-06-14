@@ -4,17 +4,31 @@ import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { CollectionPoint } from "@/data/points";
+import { getPinCategory } from "./pointCategories";
+import MapLegend from "./MapLegend";
 
-// Corrige o ícone padrão do Leaflet (quebra com bundlers) usando o CDN oficial.
-const markerIcon = L.icon({
-  iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
-  iconRetinaUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
-  shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-  popupAnchor: [1, -34],
-  shadowSize: [41, 41],
-});
+const pinSvg = (color: string) => `
+  <svg width="26" height="38" viewBox="0 0 24 36" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 24 12 24s12-15 12-24C24 5.4 18.6 0 12 0z"
+          fill="${color}" stroke="white" stroke-width="2"/>
+    <circle cx="12" cy="12" r="4.5" fill="white"/>
+  </svg>`;
+
+const iconCache = new Map<string, L.DivIcon>();
+function getPinIcon(color: string): L.DivIcon {
+  const cached = iconCache.get(color);
+  if (cached) return cached;
+
+  const icon = L.divIcon({
+    className: "",
+    html: pinSvg(color),
+    iconSize: [26, 38],
+    iconAnchor: [13, 38],
+    popupAnchor: [0, -34],
+  });
+  iconCache.set(color, icon);
+  return icon;
+}
 
 interface RecycleMapProps {
   points: CollectionPoint[];
@@ -22,18 +36,19 @@ interface RecycleMapProps {
 
 export default function RecycleMap({ points }: RecycleMapProps) {
   return (
-    <MapContainer
-      center={[-8.05, -34.9]}
-      zoom={12}
-      scrollWheelZoom
-      className="h-full w-full"
-    >
+    <div className="relative h-full w-full">
+      <MapContainer
+        center={[-8.05, -34.9]}
+        zoom={12}
+        scrollWheelZoom
+        className="h-full w-full"
+      >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
       {points.map((point, index) => (
-        <Marker key={index} position={[point.lat, point.lng]} icon={markerIcon}>
+        <Marker key={index} position={[point.lat, point.lng]} icon={getPinIcon(getPinCategory(point.type).color)}>
           <Popup>
             <strong>{point.kind || "Ponto de coleta"}</strong>
             <br />
@@ -49,6 +64,8 @@ export default function RecycleMap({ points }: RecycleMapProps) {
           </Popup>
         </Marker>
       ))}
-    </MapContainer>
+      </MapContainer>
+      <MapLegend />
+    </div>
   );
 }

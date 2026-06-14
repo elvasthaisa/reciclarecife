@@ -3,9 +3,14 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { listMaterials } from "@/data/materials";
+import { getSuggestions, type Suggestion } from "@/utils/suggestions";
+import { resolveAutocompleteKey } from "@/utils/autocomplete";
 
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
   const router = useRouter();
 
   const materials = listMaterials().slice(0, 8);
@@ -19,6 +24,37 @@ export default function Home() {
 
   const goToMaterial = (key: string) => {
     router.push(`/result?q=${encodeURIComponent(key)}`);
+  };
+
+  const handleChange = (value: string) => {
+    setSearchQuery(value);
+    const next = getSuggestions(value);
+    setSuggestions(next);
+    setShowSuggestions(next.length > 0);
+    setActiveIndex(-1);
+  };
+
+  const selectSuggestion = (key: string) => {
+    setShowSuggestions(false);
+    goToMaterial(key);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (!showSuggestions) return;
+    const action = resolveAutocompleteKey(e.key, activeIndex, suggestions.length);
+    switch (action.type) {
+      case "move":
+        e.preventDefault();
+        setActiveIndex(action.index);
+        break;
+      case "select":
+        e.preventDefault();
+        selectSuggestion(suggestions[action.index].key);
+        break;
+      case "close":
+        setShowSuggestions(false);
+        break;
+    }
   };
 
   return (
@@ -72,10 +108,44 @@ export default function Home() {
                   type="text"
                   placeholder="O que você quer descartar?"
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onChange={(e) => handleChange(e.target.value)}
+                  onKeyDown={handleKeyDown}
+                  onFocus={() => setShowSuggestions(suggestions.length > 0)}
+                  onBlur={() => setTimeout(() => setShowSuggestions(false), 120)}
+                  role="combobox"
+                  aria-expanded={showSuggestions}
+                  aria-controls="search-suggestions"
+                  aria-autocomplete="list"
                   className="w-full py-5 pl-14 pr-4 text-base text-[#1a1a1a] placeholder-[#9CA3AF] outline-none"
                 />
               </div>
+
+              {showSuggestions && suggestions.length > 0 && (
+                <ul
+                  id="search-suggestions"
+                  role="listbox"
+                  className="absolute z-20 mt-2 w-full overflow-hidden rounded-2xl bg-white text-left shadow-xl"
+                >
+                  {suggestions.map((suggestion, index) => (
+                    <li key={suggestion.key} role="option" aria-selected={index === activeIndex}>
+                      <button
+                        type="button"
+                        onMouseDown={(e) => e.preventDefault()}
+                        onMouseEnter={() => setActiveIndex(index)}
+                        onClick={() => selectSuggestion(suggestion.key)}
+                        className={`flex w-full items-center gap-3 px-5 py-3 text-[#1a1a1a] transition-colors ${
+                          index === activeIndex ? "bg-[#E8F5E9]" : "hover:bg-[#F2F2F2]"
+                        }`}
+                      >
+                        <svg className="h-4 w-4 flex-shrink-0 text-[#6FCF97]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <span>{suggestion.label}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
 
             <button
